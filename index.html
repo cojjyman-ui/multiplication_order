@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>掛け算の順序問題：歴史・記法・教育理論からの再検討</title>
+  <meta name="author" content="小島徹也@coJJyMAN">
+  <meta name="description" content="日本の小学校算数における「掛け算の順序問題」を、言語構造、乗算記号の歴史、オイラー『代数学への完全なる入門』、高木貞治『新式算術講義』、そして戦後の水道方式から読み解く論考。">
+  <!-- MathJax v3 for LaTeX rendering -->
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']]
+      },
+      svg: {
+        fontCache: 'global'
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    :root {
+      --bg-color: #fdfdfc;
+      --surface-color: #ffffff;
+      --text-color: #222222;
+      --muted-color: #5a5a5a;
+      --accent-color: #1f4e79;
+      --accent-light: #f0f4f8;
+      --border-color: #dcdcdc;
+      --font-serif: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", Georgia, serif;
+      --font-sans: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", system-ui, -apple-system, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      font-family: var(--font-sans);
+      line-height: 1.85;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 48px 24px 80px;
+    }
+
+    header.paper-header {
+      text-align: center;
+      border-bottom: 2px solid var(--accent-color);
+      padding-bottom: 28px;
+      margin-bottom: 40px;
+    }
+
+    .paper-label {
+      font-size: 0.85rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-color);
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    h1.paper-title {
+      font-family: var(--font-serif);
+      font-size: 1.9rem;
+      line-height: 1.4;
+      margin: 0 0 12px;
+      color: #111111;
+    }
+
+    .paper-subtitle {
+      font-family: var(--font-serif);
+      font-size: 1.05rem;
+      color: var(--muted-color);
+      margin: 0 0 24px;
+    }
+
+    .paper-meta {
+      font-size: 0.95rem;
+      color: var(--text-color);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      align-items: center;
+    }
+
+    .paper-meta .author {
+      font-weight: 600;
+      font-size: 1.05rem;
+    }
+
+    .paper-meta .date {
+      color: var(--muted-color);
+      font-size: 0.9rem;
+    }
+
+    .abstract {
+      background-color: var(--accent-light);
+      border-left: 4px solid var(--accent-color);
+      padding: 20px 24px;
+      margin-bottom: 40px;
+      border-radius: 0 6px 6px 0;
+    }
+
+    .abstract h2 {
+      font-size: 0.95rem;
+      letter-spacing: 0.08em;
+      color: var(--accent-color);
+      margin: 0 0 8px;
+      border: none;
+      padding: 0;
+    }
+
+    .abstract p {
+      margin: 0;
+      font-size: 0.95rem;
+      line-height: 1.75;
+    }
+
+    h2 {
+      font-family: var(--font-serif);
+      font-size: 1.4rem;
+      color: var(--accent-color);
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 8px;
+      margin-top: 44px;
+      margin-bottom: 18px;
+    }
+
+    h3 {
+      font-size: 1.1rem;
+      color: #111111;
+      margin-top: 28px;
+      margin-bottom: 12px;
+    }
+
+    p {
+      margin: 0 0 16px;
+      text-align: justify;
+    }
+
+    ul, ol {
+      margin: 0 0 20px;
+      padding-left: 1.5em;
+    }
+
+    li {
+      margin-bottom: 8px;
+    }
+
+    blockquote {
+      background-color: var(--surface-color);
+      border: 1px solid var(--border-color);
+      border-left: 4px solid #6c7a89;
+      margin: 24px 0;
+      padding: 16px 22px;
+      font-family: var(--font-serif);
+      font-size: 0.96rem;
+      line-height: 1.75;
+      color: #2c3e50;
+      border-radius: 0 4px 4px 0;
+    }
+
+    blockquote cite {
+      display: block;
+      margin-top: 10px;
+      font-style: normal;
+      font-size: 0.85rem;
+      color: var(--muted-color);
+      font-family: var(--font-sans);
+    }
+
+    .table-wrapper {
+      overflow-x: auto;
+      margin: 24px 0 32px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+      background-color: var(--surface-color);
+    }
+
+    th, td {
+      border: 1px solid var(--border-color);
+      padding: 10px 14px;
+      text-align: left;
+      vertical-align: top;
+      line-height: 1.55;
+    }
+
+    th {
+      background-color: var(--accent-color);
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    tbody tr:nth-child(even) {
+      background-color: #f8fafc;
+    }
+
+    .callout {
+      background-color: #f9f9f6;
+      border: 1px solid #e2dfd5;
+      padding: 16px 20px;
+      margin: 24px 0;
+      border-radius: 6px;
+      font-size: 0.95rem;
+    }
+
+    .acknowledgement {
+      margin-top: 52px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border-color);
+      font-size: 0.92rem;
+      color: var(--muted-color);
+    }
+
+    footer {
+      margin-top: 40px;
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--muted-color);
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        padding: 28px 16px 56px;
+      }
+      h1.paper-title {
+        font-size: 1.5rem;
+      }
+      p {
+        text-align: left;
+      }
+    }
+  </style>
+</head>
+<body>
+  <article class="container">
+    <header class="paper-header">
+      <div class="paper-label">Research Report / Essay</div>
+      <h1 class="paper-title">掛け算の順序問題：歴史・記法・教育理論からの再検討</h1>
+      <p class="paper-subtitle">オイラー『代数学への完全なる入門』、高木貞治『新式算術講義』、および戦後算数教育の交差点</p>
+      <div class="paper-meta">
+        <span class="author">著者：小島徹也@coJJyMAN</span>
+        <span class="date">2026年12月</span>
+      </div>
+    </header>
+
+    <section class="abstract">
+      <h2>要旨（Abstract）</h2>
+      <p>
+        日本の小学校算数（主として小学2年生）における文章題では、「（1つ分の数）×（いくつ分）」と逆の順序で立式した答案が不正解や減点とされる事例、いわゆる「掛け算の順序問題」が繰り返し議論されてきた。本稿では、この問題を単なる採点の是非にとどめず、海外（特に英米圏の <em>groups of</em>）との比較、乗算記号 <code>×</code> の歴史とライプニッツの批判、レオンハルト・オイラーの『代数学への完全なる入門』と高木貞治『新式算術講義』における定義の対比、さらには単位換算との整合性や戦後の水道方式の変容という多角的視点から整理・検討する。その結果、本来は数学的・教育的にそれぞれ筋の通った試みが、日本の小学校の採点現場において「交換法則を知っていても守らなければならない絶対的な順序固定ルール」へと結晶化・変質した経緯が明らかになる。
+      </p>
+    </section>
+
+    <section>
+      <h2>1. 問題の所在：なぜ「逆順でバツ」が起きるのか</h2>
+      <p>
+        たとえば「3人の子どもにみかんを2個ずつ配ると全部で何個か」という文章題に対し、児童が <code>3 × 2 = 6</code> と書いたとき、想定解 <code>2 × 3 = 6</code> と順序が逆であることを理由にバツとされる事例がある。背景には、導入期において掛け算を「基準量（単位あたり量）と倍率・個数の対応」として捉えさせ、累加（<code>2 + 2 + 2</code>）と接続させるための指導上の枠組みがある。
+      </p>
+      <p>
+        しかし、学習指導要領およびその解説において、交換法則（$ab = ba$）が成り立つにもかかわらず文章題の式を特定の順序に固定し、逆順を一律に不正解とする規定があるわけではない。本来は児童の意味理解を助けるためのローカルな規約（convention）が、テストの解答例と機械的に照合される採点運用と結びつくことで硬直化しているのである。
+      </p>
+    </section>
+
+    <section>
+      <h2>2. 国際比較：英語圏の “groups of” と日本語の助数詞</h2>
+      <p>
+        「掛け算の順序が採点対象になり議論を呼ぶ」という現象は日本固有ではない。アメリカでは Common Core 導入期（2015年頃）に、<code>5 × 3</code> を累加で書く問題に対して児童が <code>5 + 5 + 5 = 15</code> と書いたところ、<code>3 + 3 + 3 + 3 + 3 = 15</code> が正解であるとして減点された答案が広く議論を呼んだ。
+      </p>
+      <p>
+        興味深いことに、日本と英米圏では「望ましいとされる順序」が真逆である。この対照は、それぞれの言語構造における語順と助数詞（単位）の扱いに根ざしている。
+      </p>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>比較項目</th>
+              <th>日本（助数詞・累加型）</th>
+              <th>英語圏（groups of / 作用素型）</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>自然な表現</td>
+              <td>2個ずつ、3皿</td>
+              <td>3 groups of 2 / 3 plates of 2</td>
+            </tr>
+            <tr>
+              <td>基本の型</td>
+              <td>（1つ分の数）×（いくつ分）</td>
+              <td>（いくつ分）×（1つ分の数）</td>
+            </tr>
+            <tr>
+              <td>立式例</td>
+              <td><code>2 × 3 = 6</code></td>
+              <td><code>3 × 2 = 6</code></td>
+            </tr>
+            <tr>
+              <td>記号 <code>×</code> の読み方</td>
+              <td>かける（〜倍する、〜つ分）</td>
+              <td><em>groups of</em> / <em>times</em>（〜回、〜組の）</td>
+            </tr>
+            <tr>
+              <td>重視される対応</td>
+              <td>左端の助数詞（個）と答え（個）の一致</td>
+              <td>話し言葉の語順と式の並びの一致</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        日本語と英語の双方で「自国語の語順と逆を書くと減点される」現象が起きている事実は、掛け算の順序が数学的な普遍原理ではなく、各言語において口語と式を自然に接続するための翻訳ルールに過ぎないことを示している。
+      </p>
+    </section>
+
+    <section>
+      <h2>3. 単位換算と現代の代数記法との整合性</h2>
+      <p>
+        筆者は、日本の小学校流の順序よりも、英米流・代数流（乗数 × 被乗数）に揃えるべきだという立場を重視している。その最大の理由は、<strong>現代の数学記法および日常的な単位換算との整合性</strong>にある。
+      </p>
+      <p>
+        日本語では横書きにおいて「2個」「3組」「4袋」のように「左に数字、右に助数詞（単位）」を並べる。この慣習に従えば、たとえばダースから個への単位換算は次のように書くのが最も自然である。
+      </p>
+      <div class="callout">
+        <code>2ダース = 2 × 1ダース = 2 × 12個 = 24個</code>
+      </div>
+      <p>
+        この式において <code>2 × 12個</code> は、左に倍率（スカラー・係数）、右に量（単位付き対象）を置く<strong>英米流・代数流の順序</strong>と一致する。これは文字式における $3x$ や行列の作用 $A\mathbf{v}$、写像の合成など、後続の数学・物理学で標準となる「左から作用を掛ける」記法とも連続している。小学校の算数で「被乗数の単位と答えの単位を揃える」ために <code>12個 × 2 = 24個</code> を強制することは、国語・日常の単位表記や後の代数記法とのあいだに無用な矛盾を生じさせる。
+      </p>
+    </section>
+
+    <section>
+      <h2>4. 乗算記号 <code>×</code> の歴史とライプニッツの批判</h2>
+      <p>
+        乗算記号 <code>×</code>（聖アンデレの十字）は、1631年にイギリスの数学者ウィリアム・オートレッド（William Oughtred）が著書『数学の鍵（<em>Clavis Mathematicae</em>）』で普及させた記号である。しかし、この記号には当初からアルファベットの未知数 <code>x</code> と混同されやすいという弱点があった。
+      </p>
+      <p>
+        これに対し、ドイツの数学者・哲学者ゴットフリート・ヴィルヘルム・ライプニッツ（Gottfried Wilhelm Leibniz）は、1698年にヨハン・ベルヌーイへ宛てた手紙の中で批判を述べている。
+      </p>
+      <blockquote>
+        「私は <code>×</code> を乗算の記号として使いたくない。それは未知数 <code>x</code> と容易に混同されるからだ。」
+        <cite>— ライプニッツからヨハン・ベルヌーイへの書簡（1698年）要旨</cite>
+      </blockquote>
+      <p>
+        ライプニッツは代替として中点（<code>·</code>：ドット）を推奨し、文字同士では記号を省略して並べる記法（$ab$）も定着していった。その後、18世紀のオイラーの時代を通じて、数同士の乗算や導入期には <code>×</code> を、文字式や解析では <code>·</code> や並置（$2a$）を使う棲み分けが進んだ。現代のベクトル解析において、内積に <code>·</code>、外積に <code>×</code> が割り当てられているのは、この歴史的系譜の名残である。
+      </p>
+    </section>
+
+    <section>
+      <h2>5. オイラー『代数入門』と高木貞治『新式算術講義』の対比</h2>
+      <p>
+        同じ乗算記号 <code>×</code> を用いても、どの流派の教科書を参照するかによって定義の向きは大きく異なる。筆者が翻訳したレオンハルト・オイラーの『代数学への完全なる入門（<em>Elements of Algebra</em>）』第23節では、次のように定義されている。
+      </p>
+      <blockquote>
+        23. When there are two or more equal numbers to be added together, the expression of their sum may be abridged: for example,<br>
+        $a + a$ is the same as $2 \times a$,<br>
+        $a + a + a$ is the same as $3 \times a$,<br>
+        $a + a + a + a$ is the same as $4 \times a$,<br>
+        and so on; where $\times$ is the sign of multiplication. In this manner we may form an idea of multiplication; and it is to be observed that,<br>
+        $2 \times a$ signifies $2$ times, or twice $a$<br>
+        $3 \times a$ signifies $3$ times, or thrice $a$<br>
+        $4 \times a$ signifies $4$ times $a$, etc.
+        <cite>— Leonhard Euler, <em>Elements of Algebra</em>, Section 23</cite>
+      </blockquote>
+      <p>
+        ここでは左に回数・倍率（乗数 $2, 3, 4$）、右に対象（被乗数 $a$）が置かれており、文字式 $2a, 3a$ やスカラー倍への接続が極めてスムーズである。
+      </p>
+      <p>
+        一方、近代日本数学の基礎を築いた高木貞治は、明治37年（1904年）の『新式算術講義』において、ドイツ留学で学んだ厳密な数論・解析学の精神のもと、自然数の乗法を<strong>「$a$ を $b$ 個足し合わせたものを $a \times b$ と書く（被乗数 × 乗数）」</strong>と定義した。
+      </p>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>比較項目</th>
+              <th>オイラー『代数入門』<br>（18世紀・英米流）</th>
+              <th>高木貞治『新式算術講義』<br>（20世紀初頭・日本流）</th>
+              <th>現代の日本の小学校算数<br>（戦後・水道方式以降）</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>基本の定義</td>
+              <td>$a + a = 2 \times a$<br>（$2$ times $a$）</td>
+              <td>$a + a + \dots + a = a \times b$<br>（$a$ を $b$ 個加える）</td>
+              <td>（1つ分の数）×（いくつ分）</td>
+            </tr>
+            <tr>
+              <td>左（第1因数）</td>
+              <td><strong>乗数</strong>（回数・係数）</td>
+              <td><strong>被乗数</strong>（元の数）</td>
+              <td><strong>1つ分の数</strong>（基準量）</td>
+            </tr>
+            <tr>
+              <td>右（第2因数）</td>
+              <td><strong>被乗数</strong>（対象）</td>
+              <td><strong>乗数</strong>（回数・操作）</td>
+              <td><strong>いくつ分</strong>（個数・倍率）</td>
+            </tr>
+            <tr>
+              <td>定義の目的</td>
+              <td>代数表記（$2a, 3a$）への自然な導入</td>
+              <td>数の体系と交換法則の厳密な論理的証明</td>
+              <td>量の構造の理解と小数・分数への接続</td>
+            </tr>
+            <tr>
+              <td>交換法則の扱い</td>
+              <td>性質として認め、柔軟に書き換えて使う</td>
+              <td><strong>非対称に定義した上で</strong>厳密に証明する</td>
+              <td>学習するが、文章題では逆順をバツにする場合がある</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        重要なのは、高木貞治にとって「被乗数 × 乗数」の非対称な定義は、文章題で児童を縛るためのものではなく、<strong>「非対称に定義した演算が、実は対称性（交換法則 $a \times b = b \times a$）を満たすことを論理的に証明するための出発点」</strong>に過ぎなかったという点である。
+      </p>
+    </section>
+
+    <section>
+      <h2>6. 明治期から昭和戦後への定着と変質</h2>
+      <p>
+        明治5年（1872年）の学制公布以降、和算の「実（掛けられる数）・法（掛ける数）」という伝統的用語に、西洋の <em>multiplicand</em>（被乗数）・<em>multiplier</em>（乗数）が対応付けられ、明治38年（1905年）頃からの国定教科書『尋常小学算術書』（黒表紙）を通じて「被乗数 × 乗数」の型が全国的に統一された。
+      </p>
+      <p>
+        昭和戦後になると、小数・分数への接続を見据えた教育理論として、遠山啓ら数学教育協議会（数教協）が<strong>水道方式</strong>の中で「<strong>（1あたり量）×（いくら分）＝（全体量）</strong>」を提唱し、これが学習指導要領や教科書で「1つ分の数 × いくつ分」へと平易化されて定着した。
+      </p>
+      <p>
+        しかし、ここにも歴史的な皮肉がある。1972年（昭和47年）に朝日新聞で報じられた「6 × 8 = 48」論争の際、提唱者である遠山啓自身が<strong>「トランプ配り（1皿ずつ順に1個配るのを6回繰り返す）と考えれば <code>8 × 6</code> も意味が通る」</strong>と述べ、形式的に順序だけでバツにすることに否定的な見解を示していたのである。
+      </p>
+      <p>
+        すなわち、明治期に高木貞治らがドイツ数学の影響のもとで「被乗数 × 乗数」の枠組みを整え、昭和戦後に遠山啓らが「1あたり量 × いくら分」という教育的な意味付けを与えた結果、<strong>本来は数学的・教育的にそれぞれ筋の通った試みが、日本の小学校の採点現場で「順序固定ルール」として結晶化し、交換法則を知っていても守らなければならない絶対的な制約へと変質してしまった</strong>と言える。
+      </p>
+    </section>
+
+    <section class="acknowledgement">
+      <h2>付記・謝辞</h2>
+      <p>
+        本レポートは、著者（小島徹也@coJJyMAN）の問題意識および調査（オイラー『代数学への完全なる入門』の翻訳や高木貞治『新式算術講義』の検討を含む）をもとに、生成AI（Gemini）との対話を通じて歴史的経緯の整理・比較検討・構成および執筆の補助を受けて作成された。
+      </p>
+    </section>
+
+    <footer>
+      &copy; 2026 小島徹也@coJJyMAN
+    </footer>
+  </article>
+</body>
+</html>
